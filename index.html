@@ -240,6 +240,71 @@ textarea{resize:vertical;min-height:72px;}
 .dash-periodo-btn.active{background:var(--rosa);color:#fff;border-color:var(--rosa);}
 
 
+.saudacao-banner{
+  background:linear-gradient(135deg,var(--marrom) 0%,var(--marrom-mid) 100%);
+  border-radius:18px;padding:22px 28px;margin-bottom:20px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;
+}
+.saudacao-left{display:flex;flex-direction:column;gap:0;}
+.saudacao-texto{
+  font-family:'Instrument Serif',serif;
+  font-size:28px;color:#fff;line-height:1.25;
+  font-weight:400;letter-spacing:-0.3px;
+}
+.saudacao-data{
+  font-size:12px;color:rgba(255,255,255,0.55);
+  margin-top:6px;letter-spacing:0.2px;text-transform:capitalize;
+}
+.saudacao-msg{
+  font-size:13px;color:rgba(255,255,255,0.80);
+  margin-top:8px;font-style:italic;line-height:1.4;
+}
+.saudacao-btn{
+  background:#fff;color:var(--rosa);border:none;
+  border-radius:12px;padding:13px 26px;
+  font-size:14px;font-weight:700;cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  display:flex;align-items:center;gap:8px;
+  box-shadow:0 4px 14px rgba(0,0,0,0.18);
+  transition:all 0.18s;white-space:nowrap;flex-shrink:0;
+}
+.saudacao-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.24);}
+.saudacao-btn:active{transform:translateY(0);}
+
+/* ── BOTÃO IMPRIMIR/PDF FLUTUANTE ── */
+/* esconde FAB na impressão */
+@media print{
+  .print-fab,.print-menu{display:none !important;}
+}
+.print-fab{
+  position:fixed;bottom:28px;right:28px;
+  background:var(--marrom);color:#fff;
+  border:none;border-radius:50%;width:52px;height:52px;
+  font-size:20px;cursor:pointer;z-index:500;
+  box-shadow:0 4px 16px rgba(44,26,16,0.25);
+  transition:all 0.2s;display:flex;align-items:center;justify-content:center;
+}
+.print-fab:hover{background:var(--rosa);transform:scale(1.1);}
+.print-menu{
+  position:fixed;bottom:92px;right:28px;
+  background:#fff;border-radius:14px;border:1px solid var(--borda);
+  box-shadow:0 8px 28px rgba(44,26,16,0.18);
+  padding:8px;z-index:500;display:none;min-width:180px;
+}
+.print-menu.open{display:block;}
+.print-menu-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;border-radius:9px;cursor:pointer;
+  font-size:13px;font-weight:500;color:var(--texto);
+  transition:background 0.15s;
+}
+.print-menu-item:hover{background:var(--cinza);}
+.print-menu-item span{font-size:16px;}
+/* Cabeçalho e rodapé só visíveis na impressão */
+.print-header{display:none;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid #ddd;}
+.print-footer{display:none;}
+
 /* ── HAMBURGUER BUTTON (mobile) ── */
 .hamburger{display:none;background:none;border:none;cursor:pointer;padding:8px;flex-direction:column;gap:5px;align-items:center;}
 .hamburger span{display:block;width:22px;height:2px;background:var(--marrom);border-radius:2px;transition:all 0.2s;}
@@ -258,6 +323,9 @@ textarea{resize:vertical;min-height:72px;}
   .main{margin-left:0;}
   .topbar{padding:0 12px;}
   .page{padding:14px;}
+  .saudacao-banner{padding:18px 20px;border-radius:14px;}
+  .saudacao-texto{font-size:22px;}
+  .saudacao-btn{padding:11px 20px;font-size:13px;}
   .kpi-grid{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
   .modal{padding:18px;border-radius:12px;}
   .form-grid{grid-template-columns:1fr;}
@@ -268,7 +336,44 @@ textarea{resize:vertical;min-height:72px;}
 }
 
 /* ── PRINT ── */
-@media print{.sidebar,.topbar,.btn,.modal-overlay{display:none !important;}.main{margin-left:0 !important;}.page{display:block !important;}.page:not(.active){display:none !important;}body{background:#fff;}}
+@media print{
+  /* Esconde elementos de navegação */
+  .sidebar,.topbar,.modal-overlay,.hamburger,.sidebar-overlay,
+  .saudacao-btn,.dash-periodo-btn,.fat-btn,.btn,
+  #ped-busca,#ped-ordenar,#ped-filtros-wrap,
+  .print-hide{display:none !important;}
+
+  /* Layout sem sidebar */
+  .main{margin-left:0 !important;}
+  body{background:#fff !important;font-size:12px;}
+  .page{display:none !important;padding:0 !important;}
+  .page.active{display:block !important;}
+
+  /* Cabeçalho de impressão */
+  .print-header{display:block !important;}
+
+  /* Cards sem sombra */
+  .card,.kpi{box-shadow:none !important;border:1px solid #ddd !important;break-inside:avoid;}
+
+  /* Tabelas sem quebra de linha */
+  table{font-size:11px;}
+  thead{display:table-header-group;}
+  tr{break-inside:avoid;}
+
+  /* Gráficos — manter tamanho */
+  canvas{max-height:200px !important;}
+
+  /* Cores de impressão */
+  .saudacao-banner{background:#2E1A10 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .badge,.kpi-accent{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+
+  /* Margens da página */
+  @page{margin:15mm 12mm;size:A4;}
+
+  /* Rodapé automático */
+  .print-footer{display:block !important;position:fixed;bottom:0;left:0;right:0;
+    font-size:10px;color:#888;text-align:center;padding:4px 0;border-top:1px solid #ddd;}
+}
 
 /* ── UTILITÁRIOS REUTILIZÁVEIS ── */
 .txt-ellipsis{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -295,6 +400,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
   <nav class="nav" role="navigation" aria-label="Menu principal">
     <div class="nav-label">Visão Geral</div>
     <div class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')"><span class="nav-icon">📊</span> Dashboard</div>
+    <div class="nav-item" data-page="pedidos" onclick="navigate('pedidos')"><span class="nav-icon">🎂</span> Pedidos</div>
     <div class="nav-label">Financeiro</div>
     <div class="nav-item" data-page="faturamento" onclick="navigate('faturamento')"><span class="nav-icon">💰</span> Faturamento</div>
     <div class="nav-item" data-page="relatorios" onclick="navigate('relatorios')"><span class="nav-icon">📋</span> Relatórios</div>
@@ -325,16 +431,14 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
   <div class="page active" id="page-dashboard">
 
     <!-- TOPO: saudação + botão novo pedido -->
-    <div style="background:linear-gradient(135deg,var(--marrom) 0%,var(--marrom-mid) 100%);border-radius:18px;padding:22px 28px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
-      <div>
-        <div id="dash-saudacao" style="font-family:'Instrument Serif',serif;font-size:26px;color:#fff;line-height:1.2">Bom dia! 🍰</div>
-        <div id="dash-data-hoje" style="font-size:12px;color:rgba(255,255,255,0.55);margin-top:6px;letter-spacing:0.2px"></div>
-        <div id="dash-msg-dia" style="font-size:13px;color:rgba(255,255,255,0.75);margin-top:8px;font-style:italic"></div>
+    <div class="saudacao-banner">
+      <div class="saudacao-left">
+        <div class="saudacao-texto" id="dash-saudacao">Bom dia! ☀️</div>
+        <div class="saudacao-data"  id="dash-data-hoje"></div>
+        <div class="saudacao-msg"   id="dash-msg-dia"></div>
       </div>
-      <button onclick="openModal('modal-pedido')" style="background:#fff;color:var(--rosa);border:none;border-radius:12px;padding:13px 26px;font-size:14px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(0,0,0,0.18);transition:all 0.18s;flex-shrink:0;white-space:nowrap"
-        onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,0.22)'"
-        onmouseout="this.style.transform='';this.style.boxShadow='0 4px 14px rgba(0,0,0,0.18)'">
-        <span style="font-size:18px">＋</span> Novo Pedido
+      <button class="saudacao-btn" onclick="openModal('modal-pedido')">
+        <span style="font-size:20px;line-height:1">＋</span> Novo Pedido
       </button>
     </div>
 
@@ -456,6 +560,124 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 
   </div>
 
+  <!-- ════════════════ PEDIDOS ════════════════ -->
+  <div class="page" id="page-pedidos">
+
+    <!-- Cabeçalho -->
+    <div class="page-header">
+      <div>
+        <div class="page-title">🎂 Pedidos</div>
+        <div class="page-sub">Registre, acompanhe e gerencie todos os pedidos</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <input type="text" id="ped-busca" placeholder="🔍 Buscar cliente ou produto..."
+          style="width:220px;padding:8px 12px;font-size:12px;border-radius:8px"
+          oninput="renderPedidosPage()">
+        <button class="btn btn-primary" onclick="openModal('modal-pedido')">+ Novo Pedido</button>
+      </div>
+    </div>
+
+    <!-- KPIs -->
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px">
+      <div class="kpi" style="padding:14px 16px;cursor:pointer" onclick="filtrarPedidos('todos',document.getElementById('ped-filtro-todos'))">
+        <div class="kpi-accent" style="background:var(--rosa)"></div>
+        <div class="kpi-label">Total</div>
+        <div class="kpi-value" id="ped-stat-total" style="font-size:24px">0</div>
+        <div style="font-size:10px;color:var(--texto-sec);margin-top:4px">pedidos</div>
+      </div>
+      <div class="kpi" style="padding:14px 16px;cursor:pointer" onclick="filtrarPedidos('abertos',document.getElementById('ped-filtro-abertos'))">
+        <div class="kpi-accent" style="background:var(--dourado)"></div>
+        <div class="kpi-label">Em Aberto</div>
+        <div class="kpi-value" id="ped-stat-abertos" style="font-size:24px;color:var(--dourado)">0</div>
+        <div style="font-size:10px;color:var(--texto-sec);margin-top:4px">aguardando</div>
+      </div>
+      <div class="kpi" style="padding:14px 16px">
+        <div class="kpi-accent" style="background:var(--verde)"></div>
+        <div class="kpi-label">Receita Total</div>
+        <div class="kpi-value" id="ped-stat-receita" style="font-size:22px;color:var(--verde)">R$ 0,00</div>
+        <div style="font-size:10px;color:var(--texto-sec);margin-top:4px">pedidos pagos</div>
+      </div>
+      <div class="kpi" style="padding:14px 16px;cursor:pointer" onclick="filtrarPedidos('pendente',document.getElementById('ped-filtro-pendente'))">
+        <div class="kpi-accent" style="background:var(--vermelho)"></div>
+        <div class="kpi-label">A Receber</div>
+        <div class="kpi-value" id="ped-stat-areceber" style="font-size:22px;color:var(--vermelho)">R$ 0,00</div>
+        <div style="font-size:10px;color:var(--texto-sec);margin-top:4px">pendente</div>
+      </div>
+      <div class="kpi" style="padding:14px 16px">
+        <div class="kpi-accent" style="background:var(--azul)"></div>
+        <div class="kpi-label">Ticket Médio</div>
+        <div class="kpi-value" id="ped-stat-ticket" style="font-size:22px;color:var(--azul)">R$ 0,00</div>
+        <div style="font-size:10px;color:var(--texto-sec);margin-top:4px">por pedido pago</div>
+      </div>
+    </div>
+
+    <!-- Gráficos -->
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin-bottom:16px">
+      <div class="card">
+        <div class="card-title">📈 Receita por Dia — Últimos 14 dias</div>
+        <div style="height:160px;position:relative"><canvas id="chartPedReceita"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">🍰 Produtos Mais Pedidos</div>
+        <div id="ped-top-produtos"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">💳 Pagamentos</div>
+        <div style="height:130px;position:relative"><canvas id="chartPedPgto"></canvas></div>
+        <div id="ped-pgto-legenda" style="margin-top:8px;display:flex;flex-direction:column;gap:4px"></div>
+      </div>
+    </div>
+
+    <!-- Filtros + tabela -->
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+        <div style="display:flex;gap:6px;flex-wrap:wrap" id="ped-filtros-wrap">
+          <button class="fat-btn active" id="ped-filtro-todos"    onclick="filtrarPedidos('todos',this)">Todos</button>
+          <button class="fat-btn"        id="ped-filtro-abertos"  onclick="filtrarPedidos('abertos',this)">📋 Em aberto</button>
+          <button class="fat-btn"        id="ped-filtro-producao" onclick="filtrarPedidos('producao',this)">🍳 Em produção</button>
+          <button class="fat-btn"        id="ped-filtro-pronto"   onclick="filtrarPedidos('pronto',this)">✅ Prontos</button>
+          <button class="fat-btn"        id="ped-filtro-entregue" onclick="filtrarPedidos('entregue',this)">📦 Entregues</button>
+          <button class="fat-btn"        id="ped-filtro-pendente" onclick="filtrarPedidos('pendente',this)">💸 Pgto pendente</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span id="ped-filtro-count" style="font-size:11px;color:var(--texto-sec)"></span>
+          <select id="ped-ordenar" onchange="renderPedidosPage()"
+            style="font-size:11px;padding:4px 8px;border-radius:6px;border:1px solid var(--borda);background:#fff;cursor:pointer">
+            <option value="recente">Mais recentes</option>
+            <option value="antigo">Mais antigos</option>
+            <option value="valor-desc">Maior valor</option>
+            <option value="valor-asc">Menor valor</option>
+            <option value="cliente">Cliente A-Z</option>
+          </select>
+          <button class="btn btn-xs btn-secondary" onclick="window.print()">🖨️</button>
+        </div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Cliente</th>
+              <th>Itens do Pedido</th>
+              <th>Entrega</th>
+              <th>Valor</th>
+              <th>Pagamento</th>
+              <th>Pgto</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-pedidos-page">
+            <tr><td colspan="9" style="text-align:center;padding:40px;color:var(--cinza-dark)">
+              Nenhum pedido. Clique em <strong>+ Novo Pedido</strong>.
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
   <!-- ════════════════ FATURAMENTO ════════════════ -->
   <div class="page" id="page-faturamento">
     <div class="page-header">
@@ -491,18 +713,15 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
   <!-- ════════════════ RELATÓRIOS ════════════════ -->
   <div class="page" id="page-relatorios">
     <div class="page-header">
-      <div><div class="page-title">Relatórios</div><div class="page-sub">Gerado sob demanda</div></div>
-      <div class="page-actions">
-        <button class="btn btn-secondary btn-sm" onclick="window.print()">🖨️ Imprimir</button>
-      </div>
+      <div><div class="page-title">Relatórios</div><div class="page-sub">Análise completa com gráficos reais</div></div>
     </div>
     <div class="card" style="margin-bottom:16px">
-      <div class="card-title">Configurar Período</div>
+      <div class="card-title">Selecionar Período</div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <button class="fat-btn active" id="rel-btn-hoje" onclick="setRelPeriodo('hoje',this)">Hoje</button>
-        <button class="fat-btn" id="rel-btn-semana" onclick="setRelPeriodo('semana',this)">Esta Semana</button>
-        <button class="fat-btn" id="rel-btn-mes" onclick="setRelPeriodo('mes',this)">Este Mês</button>
-        <button class="btn btn-primary btn-sm" onclick="gerarRelatorio()">📊 Gerar Relatório</button>
+        <button class="fat-btn active" id="rel-btn-hoje"   onclick="setRelPeriodo('hoje',this)">📅 Hoje</button>
+        <button class="fat-btn"        id="rel-btn-semana" onclick="setRelPeriodo('semana',this)">📆 Esta Semana</button>
+        <button class="fat-btn"        id="rel-btn-mes"    onclick="setRelPeriodo('mes',this)">🗓️ Este Mês</button>
+        <button class="btn btn-primary btn-sm" onclick="gerarRelatorio()" style="margin-left:8px">📊 Gerar Relatório</button>
       </div>
     </div>
     <div id="relatorio-vazio" class="empty" style="margin-top:16px">
@@ -510,38 +729,42 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
       <p>Selecione o período e clique em <strong>Gerar Relatório</strong></p>
     </div>
     <div id="relatorio-resultado" style="display:none">
-      <div class="card" id="relatorio-conteudo">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;padding-bottom:14px;border-bottom:1.5px solid var(--borda)">
+      <div class="card" style="margin-bottom:14px">
+        <div style="display:flex;align-items:center;justify-content:space-between">
           <div>
-            <div style="font-family:'Instrument Serif',serif;font-size:20px;color:var(--marrom)" id="rel-titulo">Relatório</div>
-            <div style="font-size:11px;color:var(--texto-sec);margin-top:2px" id="rel-subtitulo"></div>
+            <div style="font-family:'Instrument Serif',serif;font-size:22px;color:var(--marrom)" id="rel-titulo">Relatório</div>
+            <div style="font-size:11px;color:var(--texto-sec);margin-top:3px" id="rel-subtitulo"></div>
           </div>
-          <div style="font-size:26px">📊</div>
+          <div id="rel-badge-tendencia" style="font-size:13px;font-weight:600;padding:8px 16px;border-radius:10px"></div>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px">
-          <div class="rel-stat"><div class="rel-stat-label">🛒 Pedidos</div><div class="rel-stat-val" id="rel-qtd-pedidos">0</div></div>
-          <div class="rel-stat"><div class="rel-stat-label">💰 Receita</div><div class="rel-stat-val" id="rel-receita">R$ 0,00</div></div>
-          <div class="rel-stat"><div class="rel-stat-label">💎 Lucro Est.</div><div class="rel-stat-val" id="rel-lucro">R$ 0,00</div></div>
-          <div class="rel-stat"><div class="rel-stat-label">🎯 Ticket Médio</div><div class="rel-stat-val" id="rel-ticket">R$ 0,00</div></div>
+      </div>
+      <div id="rel-mensagem-analise" style="margin-bottom:14px"></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px">
+        <div class="rel-stat"><div class="rel-stat-label">🛒 Pedidos</div><div class="rel-stat-val" id="rel-qtd-pedidos">0</div><div id="rel-pedidos-vs" style="font-size:11px;margin-top:4px;color:var(--texto-sec)"></div></div>
+        <div class="rel-stat"><div class="rel-stat-label">💰 Receita</div><div class="rel-stat-val" id="rel-receita">R$ 0,00</div><div id="rel-receita-vs" style="font-size:11px;margin-top:4px;color:var(--texto-sec)"></div></div>
+        <div class="rel-stat"><div class="rel-stat-label">💎 Lucro Est.</div><div class="rel-stat-val" id="rel-lucro">R$ 0,00</div><div id="rel-margem-info" style="font-size:11px;margin-top:4px;color:var(--texto-sec)"></div></div>
+        <div class="rel-stat"><div class="rel-stat-label">🎯 Ticket Médio</div><div class="rel-stat-val" id="rel-ticket">R$ 0,00</div><div id="rel-ticket-vs" style="font-size:11px;margin-top:4px;color:var(--texto-sec)"></div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:14px">
+        <div class="card">
+          <div class="card-title" id="rel-grafico-titulo">📈 Evolução de Receita</div>
+          <div style="height:220px;position:relative"><canvas id="chartRelReceita"></canvas></div>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px">
-          <div>
-            <div style="font-size:12px;font-weight:600;color:var(--marrom);margin-bottom:10px">🏆 Mais Vendidos</div>
-            <div id="rel-top-produtos"></div>
-          </div>
-          <div>
-            <div style="font-size:12px;font-weight:600;color:var(--marrom);margin-bottom:10px">💳 Pagamentos</div>
-            <div id="rel-pagamentos"></div>
-          </div>
-          <div>
-            <div style="font-size:12px;font-weight:600;color:var(--marrom);margin-bottom:10px">💬 Resumo</div>
-            <div id="rel-texto" style="font-size:12px;color:var(--texto-sec);line-height:1.7;background:var(--creme);padding:12px;border-radius:8px"></div>
-          </div>
+        <div class="card">
+          <div class="card-title">💳 Formas de Pagamento</div>
+          <div style="height:200px;position:relative"><canvas id="chartRelPgto"></canvas></div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="card"><div class="card-title">🏆 Produtos Mais Vendidos</div><div id="rel-top-produtos"></div></div>
+        <div class="card">
+          <div class="card-title">📋 Detalhes</div>
+          <div id="rel-pagamentos" style="margin-bottom:12px"></div>
+          <div id="rel-texto" style="font-size:12px;color:var(--texto-sec);line-height:1.8;background:var(--creme);padding:12px;border-radius:8px"></div>
         </div>
       </div>
     </div>
   </div>
-
   <!-- ════════════════ PLANILHA LISA ════════════════ -->
   <div class="page" id="page-lisa">
     <div class="page-header">
@@ -850,10 +1073,11 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
       <div class="form-group"><label class="form-label">Preço (R$)</label><input type="number" id="novo-preco" placeholder="0" min="0.01" max="9999" step="0.01"></div>
       <div class="form-group"><label class="form-label">Categoria</label>
         <select id="novo-cat">
-          <option value="brownie">Brownie</option>
-          <option value="caseirinho">Caseirinho</option>
-          <option value="mousse">Mousse</option>
-          <option value="vitamina">Vitamina</option>
+          <option value="brownie">🍫 Brownie</option>
+          <option value="caseirinho">🥕 Caseirinho</option>
+          <option value="mousse">🌺 Mousse</option>
+          <option value="vitamina">🫐 Vitamina</option>
+          <option value="sistema">⚙️ Sistema</option>
         </select>
       </div>
       <div class="form-group"><label class="form-label">Emoji</label><input type="text" id="novo-emoji" placeholder="🍫" maxlength="4" autocomplete="off"></div>
@@ -887,7 +1111,7 @@ const debouncedRenderLisaI=debounce(()=>renderLisaIngredientes());
 // BANCO DE DADOS (localStorage)
 // ══════════════════════════════════════════════
 let DB = {
-  pedidos: [],
+  pedidos: [{"id": "P76697", "cliente": "Cliente", "whatsapp": "", "produto": "Vitamina de Açaí", "valor": 12.0, "data": "2026-04-04", "pgto": "PIX", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Vitamina de Açaí", "qtd": 1, "precoUnit": 12.0}], "criadoEm": "2026-04-04T12:00:00.000Z"}, {"id": "P72461", "cliente": "Jabu", "whatsapp": "", "produto": "Vitamina de Açaí x2", "valor": 24.0, "data": "2026-04-04", "pgto": "PIX", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Vitamina de Açaí x2", "qtd": 1, "precoUnit": 24.0}], "criadoEm": "2026-04-04T12:00:00.000Z"}, {"id": "P16087", "cliente": "gordinho", "whatsapp": "", "produto": "Vitamina de Açaí x4", "valor": 48.0, "data": "2026-04-04", "pgto": "Cartão Débito", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Vitamina de Açaí x4", "qtd": 1, "precoUnit": 48.0}], "criadoEm": "2026-04-04T12:00:00.000Z"}, {"id": "P03829", "cliente": "MENINO", "whatsapp": "", "produto": "Vitamina de Açaí", "valor": 12.0, "data": "2026-04-03", "pgto": "PIX", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Vitamina de Açaí", "qtd": 1, "precoUnit": 12.0}], "criadoEm": "2026-04-03T12:00:00.000Z"}, {"id": "P68584", "cliente": "ANTHONY", "whatsapp": "", "produto": "Vitamina de Açaí", "valor": 12.0, "data": "2026-04-03", "pgto": "Dinheiro", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Vitamina de Açaí", "qtd": 1, "precoUnit": 12.0}], "criadoEm": "2026-04-03T12:00:00.000Z"}, {"id": "P36287", "cliente": "MENINO", "whatsapp": "", "produto": "Vitamina de Açaí", "valor": 12.0, "data": "2026-04-03", "pgto": "Dinheiro", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Vitamina de Açaí", "qtd": 1, "precoUnit": 12.0}], "criadoEm": "2026-04-03T12:00:00.000Z"}, {"id": "P01965", "cliente": "MENINOS", "whatsapp": "", "produto": "Vitamina de Açaí", "valor": 12.0, "data": "2026-04-03", "pgto": "Dinheiro", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Vitamina de Açaí", "qtd": 1, "precoUnit": 12.0}], "criadoEm": "2026-04-03T12:00:00.000Z"}, {"id": "P64237", "cliente": "MENINAS", "whatsapp": "", "produto": "Vitamina de Açaí", "valor": 12.0, "data": "2026-04-03", "pgto": "Dinheiro", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Vitamina de Açaí", "qtd": 1, "precoUnit": 12.0}], "criadoEm": "2026-04-03T12:00:00.000Z"}, {"id": "P16282", "cliente": "LUQUINHAS", "whatsapp": "", "produto": "Vitamina de Açaí", "valor": 12.0, "data": "2026-04-03", "pgto": "Dinheiro", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Vitamina de Açaí", "qtd": 1, "precoUnit": 12.0}], "criadoEm": "2026-04-03T12:00:00.000Z"}, {"id": "P69533", "cliente": "MENINA", "whatsapp": "", "produto": "Vitamina de Açaí", "valor": 12.0, "data": "2026-04-03", "pgto": "Dinheiro", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Vitamina de Açaí", "qtd": 1, "precoUnit": 12.0}], "criadoEm": "2026-04-03T12:00:00.000Z"}, {"id": "P30242", "cliente": "DEGA", "whatsapp": "", "produto": "Vitamina de Açaí", "valor": 12.0, "data": "2026-04-03", "pgto": "PIX", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Vitamina de Açaí", "qtd": 1, "precoUnit": 12.0}], "criadoEm": "2026-04-03T12:00:00.000Z"}, {"id": "P23103", "cliente": "Tavinho", "whatsapp": "", "produto": "Mousse de Maracujá", "valor": 9.0, "data": "2026-04-02", "pgto": "PIX", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Mousse de Maracujá", "qtd": 1, "precoUnit": 9.0}], "criadoEm": "2026-04-02T12:00:00.000Z"}, {"id": "P95957", "cliente": "Tavinho", "whatsapp": "", "produto": "Mousse de Maracujá", "valor": 9.0, "data": "2026-04-02", "pgto": "PIX", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Mousse de Maracujá", "qtd": 1, "precoUnit": 9.0}], "criadoEm": "2026-04-02T12:00:00.000Z"}, {"id": "P73854", "cliente": "Tavinho", "whatsapp": "", "produto": "Mousse de Maracujá", "valor": 9.0, "data": "2026-04-02", "pgto": "PIX", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Mousse de Maracujá", "qtd": 1, "precoUnit": 9.0}], "criadoEm": "2026-04-02T12:00:00.000Z"}, {"id": "P91055", "cliente": "Tavinho", "whatsapp": "", "produto": "Mousse de Maracujá", "valor": 9.0, "data": "2026-04-02", "pgto": "PIX", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Mousse de Maracujá", "qtd": 1, "precoUnit": 9.0}], "criadoEm": "2026-04-02T12:00:00.000Z"}, {"id": "P20463", "cliente": "Tavinho", "whatsapp": "", "produto": "Caseirinho Cenoura c/ Brigadeiro", "valor": 20.0, "data": "2026-04-02", "pgto": "PIX", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Caseirinho Cenoura c/ Brigadeiro", "qtd": 1, "precoUnit": 20.0}], "criadoEm": "2026-04-02T12:00:00.000Z"}, {"id": "P52774", "cliente": "matheus", "whatsapp": "", "produto": "Vitamina de Açaí", "valor": 12.0, "data": "2026-04-02", "pgto": "PIX", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Vitamina de Açaí", "qtd": 1, "precoUnit": 12.0}], "criadoEm": "2026-04-02T12:00:00.000Z"}, {"id": "P28837", "cliente": "matheus", "whatsapp": "", "produto": "Vitamina de Açaí", "valor": 12.0, "data": "2026-04-02", "pgto": "PIX", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Vitamina de Açaí", "qtd": 1, "precoUnit": 12.0}], "criadoEm": "2026-04-02T12:00:00.000Z"}, {"id": "P85173", "cliente": "Joseane", "whatsapp": "", "produto": "Caseirinho Ferrero Rocher", "valor": 22.0, "data": "2026-04-02", "pgto": "PIX", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Caseirinho Ferrero Rocher", "qtd": 1, "precoUnit": 22.0}], "criadoEm": "2026-04-02T12:00:00.000Z"}, {"id": "P11583", "cliente": "Kauan joaquim", "whatsapp": "", "produto": "Caseirinho Ferrero Rocher", "valor": 25.0, "data": "2026-04-01", "pgto": "PIX", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Caseirinho Ferrero Rocher", "qtd": 1, "precoUnit": 25.0}], "criadoEm": "2026-04-01T12:00:00.000Z"}, {"id": "P60486", "cliente": "Beatriz", "whatsapp": "", "produto": "Caseirinho Maracujá", "valor": 20.0, "data": "2026-04-01", "pgto": "PIX", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Caseirinho Maracujá", "qtd": 1, "precoUnit": 20.0}], "criadoEm": "2026-04-01T12:00:00.000Z"}, {"id": "P95830", "cliente": "Camille", "whatsapp": "", "produto": "Caseirinho Cenoura c/ Brigadeiro", "valor": 20.0, "data": "2026-04-01", "pgto": "PIX", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Caseirinho Cenoura c/ Brigadeiro", "qtd": 1, "precoUnit": 20.0}], "criadoEm": "2026-04-01T12:00:00.000Z"}, {"id": "P61430", "cliente": "Danna", "whatsapp": "", "produto": "Caseirinho Cenoura c/ Brigadeiro", "valor": 20.0, "data": "2026-04-01", "pgto": "PIX", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Caseirinho Cenoura c/ Brigadeiro", "qtd": 1, "precoUnit": 20.0}], "criadoEm": "2026-04-01T12:00:00.000Z"}, {"id": "P31512", "cliente": "Igor", "whatsapp": "", "produto": "Caseirinho Cenoura c/ Brigadeiro", "valor": 20.0, "data": "2026-04-01", "pgto": "PIX", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Caseirinho Cenoura c/ Brigadeiro", "qtd": 1, "precoUnit": 20.0}], "criadoEm": "2026-04-01T12:00:00.000Z"}, {"id": "P97320", "cliente": "Igor", "whatsapp": "", "produto": "Caseirinho Cenoura c/ Brigadeiro", "valor": 20.0, "data": "2026-04-01", "pgto": "PIX", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Caseirinho Cenoura c/ Brigadeiro", "qtd": 1, "precoUnit": 20.0}], "criadoEm": "2026-04-01T12:00:00.000Z"}, {"id": "P91469", "cliente": "Augusto", "whatsapp": "", "produto": "Caseirinho Cenoura c/ Brigadeiro", "valor": 20.0, "data": "2026-04-01", "pgto": "PIX", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Caseirinho Cenoura c/ Brigadeiro", "qtd": 1, "precoUnit": 20.0}], "criadoEm": "2026-04-01T12:00:00.000Z"}, {"id": "P55597", "cliente": "Augusto", "whatsapp": "", "produto": "Caseirinho Cenoura c/ Brigadeiro", "valor": 20.0, "data": "2026-04-01", "pgto": "PIX", "statusPgto": "Pago", "status": "Entregue", "obs": "", "itens": [{"id": 1, "nome": "Caseirinho Cenoura c/ Brigadeiro", "qtd": 1, "precoUnit": 20.0}], "criadoEm": "2026-04-01T12:00:00.000Z"}],
   estoque: [],
   lembretes: [],
   produtos: [
@@ -914,27 +1138,31 @@ let DB = {
 function carregarDados(){
   try{
     const s = localStorage.getItem('gelamour_db');
-    if(s){
-      const d = JSON.parse(s);
-      // Persistência total: cada campo é restaurado individualmente com fallback seguro
-      if(Array.isArray(d.pedidos)           && d.pedidos.length>=0)           DB.pedidos           = d.pedidos;
-      if(Array.isArray(d.estoque)           && d.estoque.length>=0)           DB.estoque           = d.estoque;
-      if(Array.isArray(d.lembretes)         && d.lembretes.length>=0)         DB.lembretes         = d.lembretes;
-      if(Array.isArray(d.lisaFinanceira)    && d.lisaFinanceira.length>=0)    DB.lisaFinanceira    = d.lisaFinanceira;
-      if(Array.isArray(d.lisaIngredientes)  && d.lisaIngredientes.length>=0)  DB.lisaIngredientes  = d.lisaIngredientes;
-      if(d.caixa  && typeof d.caixa==='object')  DB.caixa  = d.caixa;
-      // config: merge campo a campo para não perder chaves novas
-      if(d.config && typeof d.config==='object')
-        Object.keys(d.config).forEach(k=>{ if(d.config[k]!==undefined) DB.config[k]=d.config[k]; });
-      // produtos: SEMPRE usa o salvo se existir — nunca sobrescreve com padrão
-      if(Array.isArray(d.produtos) && d.produtos.length>0) DB.produtos = d.produtos;
-      // SECURITY FIX 8: valida schema dos dados carregados
-      DB.pedidos  = DB.pedidos.filter(p=>p&&typeof p.id==='string'&&typeof p.cliente==='string');
-      DB.produtos = DB.produtos.filter(p=>p&&typeof p.id==='number'&&typeof p.nome==='string'&&typeof p.preco==='number'&&p.preco>=0);
-      DB.estoque  = DB.estoque.filter(e=>e&&typeof e.nome==='string');
-      DB.lembretes= DB.lembretes.filter(l=>l&&typeof l.data==='string');
+    if(!s){
+      // Primeira abertura — sem dados salvos, usa o padrão (27 pedidos)
+      return;
     }
-  }catch(e){ console.warn('Gelamour — erro ao carregar dados:',e); DB = {...DB}; }
+    const d = JSON.parse(s);
+    const versaoSalva = d._versao || 0;
+
+    // Versão 2 = dados com os 27 pedidos importados
+    // Se versão antiga (0 ou 1) → ignora pedidos salvos, usa o padrão
+    if(Array.isArray(d.pedidos) && d.pedidos.length > 0 && versaoSalva >= 2){
+      DB.pedidos = d.pedidos.filter(p=>p&&typeof p.id==='string'&&typeof p.cliente==='string');
+    }
+    // Outros dados sempre carregam normalmente
+    if(Array.isArray(d.estoque)    && d.estoque.length>0)    DB.estoque    = d.estoque.filter(e=>e&&typeof e.nome==='string');
+    if(Array.isArray(d.lembretes)  && d.lembretes.length>0)  DB.lembretes  = d.lembretes.filter(l=>l&&typeof l.data==='string');
+    if(Array.isArray(d.lisaFinanceira)   && d.lisaFinanceira.length>0)   DB.lisaFinanceira   = d.lisaFinanceira;
+    if(Array.isArray(d.lisaIngredientes) && d.lisaIngredientes.length>0) DB.lisaIngredientes = d.lisaIngredientes;
+    if(d.caixa && typeof d.caixa==='object') DB.caixa = d.caixa;
+    if(d.config && typeof d.config==='object')
+      Object.keys(d.config).forEach(k=>{ if(d.config[k]!==undefined) DB.config[k]=d.config[k]; });
+    if(Array.isArray(d.produtos) && d.produtos.length>0)
+      DB.produtos = d.produtos.filter(p=>p&&typeof p.id==='number'&&typeof p.nome==='string');
+  }catch(e){
+    console.warn('Gelamour — erro ao carregar, usando padrão:', e);
+  }
 }
 
 function salvarDados(){
@@ -959,6 +1187,7 @@ function salvarDados(){
         instagram:limitarStr(DB.config.instagram, 50),
       }
     };
+    dbParaSalvar._versao = 2; // versão do banco — incrementar ao importar dados novos
     localStorage.setItem('gelamour_db', JSON.stringify(dbParaSalvar));
   }catch(e){
     try{
@@ -978,6 +1207,7 @@ carregarDados();
 const PAGES = {
   dashboard:   {title:'Dashboard',       sub:'Visão geral da confeitaria',     action:'+ Novo Pedido', modal:'modal-pedido'},
   faturamento: {title:'Faturamento',     sub:'Análise financeira completa',     action:null},
+  pedidos:     {title:'Pedidos',          sub:'Registre e gerencie seus pedidos', action:'+ Novo Pedido', modal:'modal-pedido'},
   relatorios:  {title:'Relatórios',      sub:'Gerado sob demanda',              action:null},
   lisa:        {title:'Planilha Lisa',   sub:'Projeção financeira',             action:null},
   cardapio:    {title:'Cardápio',        sub:'Produtos e sincronização',        action:'+ Novo Produto', modal:'modal-produto'},
@@ -1017,6 +1247,7 @@ function navigate(page){
     calendario:  gerarCalendario,
     faturamento: ()=>initFatCharts(true),
     lisa:        renderLisa,
+    pedidos:     renderPedidosPage,
   };
   if(renders[page]) renders[page]();
 }
@@ -1167,7 +1398,11 @@ function gerarResumoProdutos(){
     .join(', ') || '(sem itens)';
 }
 
+let _salvandoPedido = false;
 function salvarPedido(){
+  if(_salvandoPedido) return;
+  _salvandoPedido = true;
+  setTimeout(()=>{ _salvandoPedido = false; }, 1500);
   const cliente  = document.getElementById('ped-cliente').value.trim();
   const data     = document.getElementById('ped-data').value;
   const pgto     = document.getElementById('ped-pagamento').value;
@@ -1208,6 +1443,7 @@ function salvarPedido(){
   closeModal('modal-pedido');
   limparFormPedido();
   renderDashboard();
+  if(typeof renderPedidosPage==='function') renderPedidosPage();
   toast('✅ Pedido salvo! Total: '+fmt(valor));
 }
 
@@ -1579,13 +1815,218 @@ function mudarStatusPedido(id, novoStatus){
   p.status = novoStatus;
   salvarDados();
   renderDashboard();
+  // atualiza aba pedidos se estiver aberta
+  if(document.getElementById('page-pedidos').classList.contains('active')) renderPedidosPage();
   toast(novoStatus==='Entregue'?'✅ Pedido entregue!':'📋 Status atualizado: '+novoStatus);
 }
 
 // ══════════════════════════════════════════════
+// PEDIDOS — aba completa
+// ══════════════════════════════════════════════
+let pedFiltroAtivo = 'todos';
+let _chartPedReceita = null, _chartPedPgto = null;
+
+function filtrarPedidos(filtro, btn){
+  pedFiltroAtivo = filtro;
+  // Atualiza botões dentro dos filtros
+  document.querySelectorAll('#ped-filtros-wrap .fat-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  renderPedidosPage();
+}
+
+function getPedidosFiltrados(){
+  const busca = (document.getElementById('ped-busca')?.value||'').toLowerCase().trim();
+  let lista = DB.pedidos;
+
+  // Filtro de status
+  switch(pedFiltroAtivo){
+    case 'abertos':  lista = lista.filter(p=>p.status!=='Entregue'); break;
+    case 'producao': lista = lista.filter(p=>p.status==='Em produção'); break;
+    case 'pronto':   lista = lista.filter(p=>p.status==='Pronto'); break;
+    case 'entregue': lista = lista.filter(p=>p.status==='Entregue'); break;
+    case 'pendente': lista = lista.filter(p=>p.statusPgto==='Pendente'); break;
+  }
+
+  // Filtro de busca
+  if(busca) lista = lista.filter(p=>
+    (p.cliente||'').toLowerCase().includes(busca) ||
+    (p.produto||'').toLowerCase().includes(busca) ||
+    (p.id||'').toLowerCase().includes(busca)
+  );
+
+  // Ordenação
+  const ord = document.getElementById('ped-ordenar')?.value || 'recente';
+  lista = [...lista];
+  switch(ord){
+    case 'recente':    lista.sort((a,b)=>(b.criadoEm||b.data||'')>(a.criadoEm||a.data||'')?1:-1); break;
+    case 'antigo':     lista.sort((a,b)=>(a.criadoEm||a.data||'')>(b.criadoEm||b.data||'')?1:-1); break;
+    case 'valor-desc': lista.sort((a,b)=>(b.valor||0)-(a.valor||0)); break;
+    case 'valor-asc':  lista.sort((a,b)=>(a.valor||0)-(b.valor||0)); break;
+    case 'cliente':    lista.sort((a,b)=>(a.cliente||'').localeCompare(b.cliente||'')); break;
+  }
+
+  return lista;
+}
+
+function renderPedidosPage(){
+  const pedidos = getPedidosFiltrados();
+  const todos   = DB.pedidos;
+  const hoje    = new Date().toISOString().slice(0,10);
+
+  // ── KPIs ──
+  const pagos    = todos.filter(p=>p.statusPgto==='Pago');
+  const receita  = pagos.reduce((s,p)=>s+(p.valor||0),0);
+  const aReceber = todos.filter(p=>p.statusPgto==='Pendente').reduce((s,p)=>s+(p.valor||0),0);
+  const ticket   = pagos.length>0 ? receita/pagos.length : 0;
+  const abertos  = todos.filter(p=>p.status!=='Entregue');
+
+  document.getElementById('ped-stat-total').textContent    = todos.length;
+  document.getElementById('ped-stat-abertos').textContent  = abertos.length;
+  document.getElementById('ped-stat-receita').textContent  = fmt(receita);
+  document.getElementById('ped-stat-areceber').textContent = fmt(aReceber);
+  document.getElementById('ped-stat-ticket').textContent   = fmt(ticket);
+  document.getElementById('ped-filtro-count').textContent  =
+    pedidos.length + ' pedido' + (pedidos.length!==1?'s':'');
+
+  // ── Gráfico receita por dia ──
+  const diasMap = {};
+  for(let i=13;i>=0;i--){
+    const d=new Date(); d.setDate(d.getDate()-i);
+    diasMap[d.toISOString().slice(0,10)] = 0;
+  }
+  todos.filter(p=>p.statusPgto==='Pago'&&p.data&&diasMap.hasOwnProperty(p.data))
+    .forEach(p=>{diasMap[p.data]+=(p.valor||0);});
+  if(_chartPedReceita) _chartPedReceita.destroy();
+  const ctxR = document.getElementById('chartPedReceita');
+  if(ctxR){
+    _chartPedReceita = new Chart(ctxR,{
+      type:'bar',
+      data:{
+        labels: Object.keys(diasMap).map(d=>fmtData(d)),
+        datasets:[{data:Object.values(diasMap),backgroundColor:'rgba(232,82,138,0.15)',
+          borderColor:'#E8528A',borderWidth:2,borderRadius:5}]
+      },
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+        scales:{y:{beginAtZero:true,ticks:{callback:v=>v>=1000?'R$'+(v/1000).toFixed(1)+'k':'R$'+v,font:{size:9}},grid:{color:'#F3F2EF'}},
+                x:{ticks:{font:{size:9},maxRotation:0},grid:{display:false}}}}
+    });
+  }
+
+  // ── Gráfico pagamentos (donut) ──
+  const pgtos={};
+  todos.forEach(p=>{const k=p.pgto||'N/A';pgtos[k]=(pgtos[k]||0)+1;});
+  if(_chartPedPgto) _chartPedPgto.destroy();
+  const ctxP = document.getElementById('chartPedPgto');
+  const pgtoKeys = Object.keys(pgtos);
+  if(ctxP && pgtoKeys.length){
+    _chartPedPgto = new Chart(ctxP,{
+      type:'doughnut',
+      data:{labels:pgtoKeys,datasets:[{data:pgtoKeys.map(k=>pgtos[k]),
+        backgroundColor:['#E8528A','#C9A84C','#1E7A45','#1D4ED8','#C96B1A'],borderWidth:0,hoverOffset:4}]},
+      options:{responsive:true,maintainAspectRatio:false,cutout:'65%',plugins:{legend:{display:false}}}
+    });
+    const total = pgtoKeys.reduce((s,k)=>s+pgtos[k],0);
+    document.getElementById('ped-pgto-legenda').innerHTML = pgtoKeys.map((k,i)=>{
+      const cores=['#E8528A','#C9A84C','#1E7A45','#1D4ED8','#C96B1A'];
+      return `<div style="display:flex;align-items:center;gap:5px;font-size:10.5px">
+        <span style="width:7px;height:7px;border-radius:2px;background:${cores[i%5]};flex-shrink:0"></span>
+        <span style="flex:1;color:var(--texto-sec)">${esc(k)}</span>
+        <span style="font-weight:600">${Math.round(pgtos[k]/total*100)}%</span>
+      </div>`;
+    }).join('');
+  }
+
+  // ── Top produtos ──
+  const cont={};
+  todos.forEach(p=>{
+    if(p.itens&&p.itens.length) p.itens.forEach(i=>{if(i.nome)cont[i.nome]=(cont[i.nome]||0)+i.qtd;});
+    else if(p.produto) cont[p.produto]=(cont[p.produto]||0)+1;
+  });
+  const top = Object.entries(cont).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const maxQt = top.length ? top[0][1] : 1;
+  document.getElementById('ped-top-produtos').innerHTML = top.length
+    ? top.map(([nome,qt],i)=>`
+      <div class="top-item">
+        <div class="top-rank ${i===0?'gold':''}">${i+1}</div>
+        <div style="flex:1;font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(nome)}</div>
+        <div class="top-bar-wrap"><div class="top-bar" style="width:${Math.round(qt/maxQt*100)}%"></div></div>
+        <div class="top-qt">${qt}x</div>
+      </div>`).join('')
+    : '<div class="empty" style="padding:12px"><p>Nenhum dado</p></div>';
+
+  // ── Tabela ──
+  const tbody = document.getElementById('tbody-pedidos-page');
+  if(!pedidos.length){
+    const emptyMsg = pedFiltroAtivo==='todos' && !(document.getElementById('ped-busca')?.value)
+      ? 'Nenhum pedido cadastrado. Clique em <strong>+ Novo Pedido</strong>.'
+      : 'Nenhum pedido encontrado para este filtro.';
+    tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:40px;color:var(--cinza-dark)">${emptyMsg}</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = pedidos.map(p=>{
+    const spgto = {'Pago':'b-success','Parcial':'b-warning','Pendente':'b-danger'}[p.statusPgto]||'b-danger';
+    const isHoje = p.data === hoje;
+    const atrasado = p.data && p.data < hoje && p.status !== 'Entregue';
+    let rowBg = '';
+    if(isHoje) rowBg = 'background:var(--rosa-light);';
+    else if(atrasado) rowBg = 'background:var(--vermelho-light);';
+
+    return `<tr style="${rowBg}border-bottom:1px solid var(--cinza)">
+      <td style="font-weight:600;color:var(--rosa);font-size:11px;white-space:nowrap">
+        ${esc(p.id)}
+        ${isHoje?'<br><span style="font-size:9px;background:var(--rosa);color:#fff;border-radius:3px;padding:1px 4px">HOJE</span>':''}
+        ${atrasado?'<br><span style="font-size:9px;background:var(--vermelho);color:#fff;border-radius:3px;padding:1px 4px">ATRASADO</span>':''}
+      </td>
+      <td>
+        <div style="font-weight:600;font-size:13px">${esc(p.cliente)}</div>
+        ${p.whatsapp?`<div style="font-size:10px;color:var(--texto-sec)">${esc(p.whatsapp)}</div>`:''}
+      </td>
+      <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--texto-sec);font-size:12px">
+        ${esc(p.produto||'—')}
+      </td>
+      <td style="white-space:nowrap;font-size:12px">
+        ${p.data ? fmtData(p.data) : '—'}
+      </td>
+      <td style="font-weight:700;color:var(--rosa);white-space:nowrap">${fmt(p.valor||0)}</td>
+      <td style="font-size:12px">${esc(p.pgto||'—')}</td>
+      <td><span class="badge ${spgto}">${esc(p.statusPgto)}</span></td>
+      <td>
+        <select data-pid="${esc(p.id)}" onchange="mudarStatusPedidoTabela(this)"
+          style="font-size:11px;padding:3px 6px;border-radius:6px;border:1px solid var(--borda);cursor:pointer;background:#fff;min-width:100px">
+          ${['Novo','Em produção','Pronto','Entregue'].map(s=>
+            `<option ${p.status===s?'selected':''}>${s}</option>`).join('')}
+        </select>
+      </td>
+      <td>
+        <div style="display:flex;gap:3px">
+          <button class="btn btn-xs btn-secondary" onclick="editarPedido('${esc(p.id)}')" title="Editar">✏️</button>
+          ${p.whatsapp?`<button class="btn btn-xs btn-secondary" onclick="abrirWhatsApp('${esc(p.whatsapp)}','${esc(p.id)}')" title="WhatsApp">💬</button>`:''}
+          <button class="btn btn-xs btn-secondary" onclick="excluirPedido('${esc(p.id)}')" style="color:var(--vermelho)" title="Excluir">🗑️</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// BUG FIX 5: usa data-pid em vez de string inline (evita problema com esc())
+function mudarStatusPedidoTabela(sel){
+  const id = sel.dataset.pid;
+  const novoStatus = sel.value;
+  const p = DB.pedidos.find(x=>x.id===id); if(!p) return;
+  p.status = novoStatus;
+  salvarDados();
+  renderDashboard();
+  renderPedidosPage();
+  toast(novoStatus==='Entregue'?'✅ Pedido entregue!':'📋 Status: '+novoStatus);
+}
+
+function excluirPedidoPage(id){ excluirPedido(id); }
+
+// ══════════════════════════════════════════════
 // CARDÁPIO
 // ══════════════════════════════════════════════
-const CAT_LABELS={brownie:'Brownie',caseirinho:'Caseirinho',mousse:'Mousse',vitamina:'Vitamina',sistema:'⚙️ Sistema'};
+const CAT_LABELS={brownie:'Brownie',caseirinho:'Caseirinho',mousse:'Mousse',vitamina:'Vitamina',sistema:'Sistema'};
 let filtroCardapio='todos';
 function atualizarFiltrosCardapio(){
   const filtros = document.getElementById('cardapio-filtros');
@@ -1690,7 +2131,7 @@ function initFatCharts(force=false){
   document.getElementById('fat-receita').textContent=fmt(receita);
   document.getElementById('fat-pedidos').textContent=DB.pedidos.length;
   // BUG FIX: ticket = receita / qtd pagos (não total)
-  const ticket=pagosFat.length>0?receita/pagosFat.length:0; // ticket medio correto
+  const ticket = pagosFat.length>0 ? receita/pagosFat.length : 0; // BUG FIX 8: divide por pagos
   document.getElementById('fat-ticket').textContent=fmt(ticket);
   // BUG FIX: lucro nunca mostra -0,00
   let lucroTot=0;
@@ -1729,53 +2170,216 @@ function setRelPeriodo(p,btn){
   periodoRel=p;
   document.querySelectorAll('[id^="rel-btn-"]').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
 }
-function getPedidosPeriodo(){
+function getPedidosPeriodo(anterior=false){
   const agora=new Date(); const hoje=agora.toISOString().slice(0,10);
   return DB.pedidos.filter(p=>{
-    if(!p.data)return false;
-    if(periodoRel==='hoje')return p.data===hoje;
-    if(periodoRel==='semana'){const d=new Date(p.data+'T12:00');return (agora-d)/86400000<7&&d<=agora;}
-    if(periodoRel==='mes'){const d=new Date(p.data+'T12:00');return d.getMonth()===agora.getMonth()&&d.getFullYear()===agora.getFullYear();}
-    return true;
+    if(!p.data) return false;
+    const d    = new Date(p.data+'T12:00');
+    const diff = (agora-d)/86400000;
+    if(periodoRel==='hoje'){
+      if(anterior) return diff>=1&&diff<2;
+      return p.data===hoje;
+    }
+    if(periodoRel==='semana'){
+      if(anterior) return diff>=7&&diff<14;
+      return diff>=0&&diff<7;
+    }
+    if(periodoRel==='mes'){
+      const mes=agora.getMonth(), ano=agora.getFullYear();
+      if(anterior){ const ma=mes===0?11:mes-1, aa=mes===0?ano-1:ano; return d.getMonth()===ma&&d.getFullYear()===aa; }
+      return d.getMonth()===mes&&d.getFullYear()===ano;
+    }
+    return false;
   });
 }
+
+// Dados para gráfico do relatório
+let _chartRelReceita=null, _chartRelPgto=null;
+function getDadosGraficoRelatorio(pedidos){
+  const agora=new Date();
+  if(periodoRel==='hoje'){
+    const mapa={};
+    for(let h=0;h<24;h++) mapa[String(h).padStart(2,'0')+'h']=0;
+    const hrAtual=agora.getHours();
+    pedidos.filter(p=>p.statusPgto==='Pago'&&p.criadoEm).forEach(p=>{
+      const hr=new Date(p.criadoEm).getHours();
+      mapa[String(hr).padStart(2,'0')+'h']+=(p.valor||0);
+    });
+    const entries=Object.entries(mapa).filter(([k])=>parseInt(k)<=hrAtual);
+    return {labels:entries.map(([k])=>k), dados:entries.map(([,v])=>v), tipo:'line'};
+  }
+  const dias=periodoRel==='semana'?7:30;
+  const mapa={};
+  for(let i=dias-1;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); mapa[d.toISOString().slice(0,10)]=0; }
+  pedidos.filter(p=>p.statusPgto==='Pago'&&p.data&&mapa.hasOwnProperty(p.data)).forEach(p=>{mapa[p.data]+=(p.valor||0);});
+  return {labels:Object.keys(mapa).map(d=>fmtData(d)), dados:Object.values(mapa), tipo:'bar'};
+}
 function gerarRelatorio(){
-  const pedidos=getPedidosPeriodo();
-  document.getElementById('relatorio-vazio').style.display='none';
-  document.getElementById('relatorio-resultado').style.display='block';
-  const titulosP={hoje:'Relatório do Dia',semana:'Relatório Semanal',mes:'Relatório Mensal'};
-  document.getElementById('rel-titulo').textContent=titulosP[periodoRel];
-  document.getElementById('rel-subtitulo').textContent=`Gerado em ${new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'})}`;
-  const receita=pedidos.reduce((s,p)=>s+(p.valor||0),0);
-  const ticket=pedidos.length>0?receita/pedidos.length:0;
-  const lucroEst=receita*(DB.config.margem||30)/100;
-  document.getElementById('rel-qtd-pedidos').textContent=pedidos.length;
-  document.getElementById('rel-receita').textContent=fmt(receita);
-  document.getElementById('rel-lucro').textContent=fmt(lucroEst);
-  document.getElementById('rel-ticket').textContent=fmt(ticket);
-  const cont={};pedidos.forEach(p=>{const k=p.produto||'?';cont[k]=(cont[k]||0)+1;});
-  const top=Object.entries(cont).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  document.getElementById('rel-top-produtos').innerHTML=top.length
-    ?top.map(([nome,qt],i)=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--cinza)"><div class="top-rank ${i===0?'gold':''}">${i+1}</div><div style="flex:1;font-size:12px">${nome}</div><div style="font-size:11px;font-weight:600;color:var(--rosa)">${qt}x</div></div>`).join('')
-    :'<div style="font-size:12px;color:var(--texto-sec)">Nenhum pedido</div>';
-  const pgtos={};pedidos.forEach(p=>{const k=p.pgto||'N/A';pgtos[k]=(pgtos[k]||0)+1;});
+  const pedidos    = getPedidosPeriodo(false);
+  const pedAnt     = getPedidosPeriodo(true);
+
+  document.getElementById('relatorio-vazio').style.display     = 'none';
+  document.getElementById('relatorio-resultado').style.display = 'block';
+
+  const titulosP = {hoje:'Relatório do Dia', semana:'Relatório Semanal', mes:'Relatório Mensal'};
+  document.getElementById('rel-titulo').textContent    = titulosP[periodoRel];
+  document.getElementById('rel-subtitulo').textContent =
+    'Gerado em ' + new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
+
+  // KPIs
+  const receita    = pedidos.reduce((s,p)=>s+(p.valor||0),0);
+  const receitaAnt = pedAnt.reduce((s,p)=>s+(p.valor||0),0);
+  const ticket     = pedidos.length>0 ? receita/pedidos.length : 0;
+  const ticketAnt  = pedAnt.length>0  ? receitaAnt/pedAnt.length : 0;
+  const lucroEst   = receita*(DB.config.margem||30)/100;
+  const margem     = DB.config.margem||30;
+
+  const calcDiff = (a,b) => b>0 ? ((a-b)/b*100) : null;
+  const diffReceita = calcDiff(receita, receitaAnt);
+  const diffPedidos = calcDiff(pedidos.length, pedAnt.length);
+  const diffTicket  = calcDiff(ticket, ticketAnt);
+
+  const fmtDiff = (d) => {
+    if(d===null) return '<span style="color:var(--cinza-dark)">sem comparativo</span>';
+    const abs=Math.abs(d).toFixed(1), cor=d>=0?'var(--verde)':'var(--vermelho)', seta=d>=0?'↑':'↓';
+    return `<span style="color:${cor};font-weight:600">${seta} ${abs}%</span> vs período anterior`;
+  };
+
+  document.getElementById('rel-qtd-pedidos').textContent = pedidos.length;
+  document.getElementById('rel-receita').textContent     = fmt(receita);
+  document.getElementById('rel-lucro').textContent       = fmt(lucroEst);
+  document.getElementById('rel-ticket').textContent      = fmt(ticket);
+  document.getElementById('rel-pedidos-vs').innerHTML    = fmtDiff(diffPedidos);
+  document.getElementById('rel-receita-vs').innerHTML    = fmtDiff(diffReceita);
+  document.getElementById('rel-ticket-vs').innerHTML     = fmtDiff(diffTicket);
+  document.getElementById('rel-margem-info').textContent = 'margem de ' + margem + '% aplicada';
+
+  // Badge de tendência
+  const badge = document.getElementById('rel-badge-tendencia');
+  if(diffReceita===null){
+    badge.textContent='📊 Primeiro período'; badge.style.background='var(--cinza)'; badge.style.color='var(--texto-sec)';
+  } else if(diffReceita>10){
+    badge.textContent='🚀 +'+diffReceita.toFixed(1)+'% crescimento'; badge.style.background='var(--verde-light)'; badge.style.color='var(--verde)';
+  } else if(diffReceita>0){
+    badge.textContent='📈 +'+diffReceita.toFixed(1)+'% crescimento'; badge.style.background='var(--verde-light)'; badge.style.color='var(--verde)';
+  } else if(diffReceita>-10){
+    badge.textContent='📉 '+diffReceita.toFixed(1)+'% queda'; badge.style.background='var(--laranja-light)'; badge.style.color='var(--laranja)';
+  } else {
+    badge.textContent='⚠️ '+diffReceita.toFixed(1)+'% queda'; badge.style.background='var(--vermelho-light)'; badge.style.color='var(--vermelho)';
+  }
+
+  // Mensagem inteligente
+  const periodoTxt    = {hoje:'hoje', semana:'nesta semana', mes:'neste mês'};
+  const periodoAntTxt = {hoje:'ontem', semana:'na semana passada', mes:'no mês passado'};
+  let msgHtml = '';
+  if(pedidos.length===0){
+    msgHtml = `<div class="alert alert-info"><span class="alert-icon">💡</span><div>Nenhum pedido registrado ${periodoTxt[periodoRel]}. Registre suas vendas para acompanhar a evolução!</div></div>`;
+  } else if(diffReceita===null){
+    msgHtml = `<div class="alert alert-info"><span class="alert-icon">📊</span><div>Você fez <strong>${pedidos.length} pedido${pedidos.length>1?'s':''}</strong> ${periodoTxt[periodoRel]}, totalizando <strong>${fmt(receita)}</strong>. Continue registrando para ver a evolução!</div></div>`;
+  } else if(diffReceita>0){
+    const aMais = receita - receitaAnt;
+    msgHtml = `<div class="alert alert-success"><span class="alert-icon">🚀</span><div>
+      <strong>Ótima notícia!</strong> Você teve um <strong>crescimento de ${diffReceita.toFixed(1)}%</strong> na receita ${periodoTxt[periodoRel]} em comparação ${periodoAntTxt[periodoRel]}.<br>
+      Você faturou <strong>${fmt(receita)}</strong> contra <strong>${fmt(receitaAnt)}</strong> — ou seja, <strong>${fmt(aMais)} a mais</strong>.
+      ${diffPedidos!==null ? `<br>Os pedidos ${diffPedidos>=0?'aumentaram':'diminuíram'} <strong>${Math.abs(diffPedidos).toFixed(1)}%</strong> (${pedAnt.length} → ${pedidos.length} pedidos).` : ''}
+      ${diffTicket!==null&&diffTicket>0 ? `<br>Seu ticket médio subiu para <strong>${fmt(ticket)}</strong> — seus clientes estão gastando mais! 💰` : ''}
+    </div></div>`;
+  } else {
+    const aMenos = receitaAnt - receita;
+    const causa = pedidos.length < pedAnt.length
+      ? `O número de pedidos caiu de ${pedAnt.length} para ${pedidos.length}`
+      : ticket < ticketAnt
+        ? `O ticket médio caiu de ${fmt(ticketAnt)} para ${fmt(ticket)}`
+        : 'A receita caiu';
+    msgHtml = `<div class="alert alert-warning"><span class="alert-icon">📉</span><div>
+      <strong>Atenção:</strong> Você teve uma <strong>queda de ${Math.abs(diffReceita).toFixed(1)}%</strong> na receita ${periodoTxt[periodoRel]} em comparação ${periodoAntTxt[periodoRel]}.<br>
+      Você faturou <strong>${fmt(receita)}</strong> contra <strong>${fmt(receitaAnt)}</strong> — ou seja, <strong>${fmt(aMenos)} a menos</strong>.<br>
+      <strong>Provável causa:</strong> ${causa}.<br>
+      <strong>Dica:</strong> Considere divulgar o cardápio, criar promoções ou entrar em contato com clientes antigos! 💡
+    </div></div>`;
+  }
+  document.getElementById('rel-mensagem-analise').innerHTML = msgHtml;
+
+  // Gráfico receita
+  const { labels, dados, tipo } = getDadosGraficoRelatorio(pedidos);
+  const titulosG = {hoje:'📈 Receita por Hora — Hoje', semana:'📈 Receita por Dia — Esta Semana', mes:'📈 Receita por Dia — Este Mês'};
+  document.getElementById('rel-grafico-titulo').textContent = titulosG[periodoRel];
+  if(_chartRelReceita) _chartRelReceita.destroy();
+  const ctxR = document.getElementById('chartRelReceita');
+  if(ctxR) _chartRelReceita = new Chart(ctxR,{
+    type: tipo,
+    data:{ labels, datasets:[{ data:dados, backgroundColor:tipo==='line'?'rgba(232,82,138,0.10)':'rgba(232,82,138,0.15)',
+      borderColor:'#E8528A', borderWidth:2, borderRadius:tipo==='bar'?6:0,
+      fill:tipo==='line', tension:0.4, pointRadius:tipo==='line'?3:0 }]},
+    options:{ responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>'R$ '+c.parsed.y.toFixed(2).replace('.',',')}}},
+      scales:{ y:{beginAtZero:true, ticks:{callback:v=>v>=1000?'R$'+(v/1000).toFixed(1)+'k':'R$'+v, font:{size:10}}, grid:{color:'#F3F2EF'}},
+               x:{ticks:{font:{size:10},maxRotation:0}, grid:{display:false}} }}
+  });
+
+  // Gráfico pagamentos
+  const pgtos={};
+  pedidos.forEach(p=>{const k=p.pgto||'N/A'; pgtos[k]=(pgtos[k]||0)+1;});
+  if(_chartRelPgto) _chartRelPgto.destroy();
+  const ctxP = document.getElementById('chartRelPgto');
+  const pgtoKeys = Object.keys(pgtos);
+  if(ctxP && pgtoKeys.length){
+    _chartRelPgto = new Chart(ctxP,{
+      type:'doughnut',
+      data:{labels:pgtoKeys, datasets:[{data:pgtoKeys.map(k=>pgtos[k]),
+        backgroundColor:['#E8528A','#C9A84C','#1E7A45','#1D4ED8','#C96B1A'], borderWidth:0, hoverOffset:4}]},
+      options:{responsive:true, maintainAspectRatio:false, cutout:'60%',
+        plugins:{legend:{position:'bottom', labels:{font:{size:11}, padding:8}}}}
+    });
+  }
+
+  // Top produtos
+  const cont={};
+  pedidos.forEach(p=>{
+    if(p.itens&&p.itens.length) p.itens.forEach(i=>{if(i.nome)cont[i.nome]=(cont[i.nome]||0)+i.qtd;});
+    else if(p.produto) cont[p.produto]=(cont[p.produto]||0)+1;
+  });
+  const top=Object.entries(cont).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const maxQt=top.length?top[0][1]:1;
+  document.getElementById('rel-top-produtos').innerHTML = top.length
+    ? top.map(([nome,qt],i)=>`
+        <div class="top-item">
+          <div class="top-rank ${i===0?'gold':''}">${i+1}</div>
+          <div style="flex:1;font-size:12.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(nome)}</div>
+          <div class="top-bar-wrap"><div class="top-bar" style="width:${Math.round(qt/maxQt*100)}%"></div></div>
+          <div class="top-qt">${qt}x</div>
+        </div>`).join('')
+    : '<div class="empty" style="padding:16px"><p>Nenhum produto vendido</p></div>';
+
+  // Pagamentos lista
   const pgtoTop=Object.entries(pgtos).sort((a,b)=>b[1]-a[1]);
-  document.getElementById('rel-pagamentos').innerHTML=pgtoTop.length
-    ?pgtoTop.map(([f,qt])=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--cinza)"><div style="flex:1;font-size:12px">${f}</div><div style="font-size:11px;font-weight:600;color:var(--azul)">${qt}x</div></div>`).join('')
-    :'<div style="font-size:12px;color:var(--texto-sec)">Nenhum dado</div>';
-  const periodoTxt={hoje:'hoje',semana:'nesta semana',mes:'neste mês'};
-  document.getElementById('rel-texto').innerHTML=`
-    ${pedidos.length>0?`Você vendeu <strong>${pedidos.length} pedido${pedidos.length!==1?'s':''}</strong> ${periodoTxt[periodoRel]}, totalizando <strong>${fmt(receita)}</strong>.`:'Nenhum pedido no período.'}
-    ${top.length?`<br><br>Mais vendido: <strong>${top[0][0]}</strong> (${top[0][1]}x).`:''}
-    ${pgtoTop.length?`<br>Pagamento mais usado: <strong>${pgtoTop[0][0]}</strong>.`:''}
-    ${ticket>0?`<br>Ticket médio: <strong>${fmt(ticket)}</strong>.`:''}`;
+  document.getElementById('rel-pagamentos').innerHTML = pgtoTop.length
+    ? '<div style="font-size:11px;font-weight:600;color:var(--marrom);margin-bottom:8px">💳 Pagamentos</div>' +
+      pgtoTop.map(([f,qt])=>`<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--cinza);font-size:12px">
+        <span style="flex:1">${esc(f)}</span>
+        <span style="font-weight:600;color:var(--azul)">${qt}x</span>
+        <span style="color:var(--texto-sec)">(${Math.round(qt/pedidos.length*100)}%)</span>
+      </div>`).join('')
+    : '';
+
+  // Resumo texto
+  document.getElementById('rel-texto').innerHTML =
+    `<strong>${{hoje:'Hoje',semana:'Esta semana',mes:'Este mês'}[periodoRel]}:</strong> ${pedidos.length} pedido${pedidos.length!==1?'s':''}, ${fmt(receita)} em receita.`+
+    (ticket>0 ? `<br>Ticket médio: <strong>${fmt(ticket)}</strong>.` : '')+
+    (top.length ? `<br>Campeão: <strong>${top[0][0]}</strong> (${top[0][1]}x).` : '')+
+    (pgtoTop.length ? `<br>Pagamento preferido: <strong>${pgtoTop[0][0]}</strong>.` : '')+
+    (lucroEst>0 ? `<br>Lucro estimado (${margem}%): <strong>${fmt(lucroEst)}</strong>.` : '');
+
   toast('📊 Relatório gerado!');
 }
+
 
 // ══════════════════════════════════════════════
 // PLANILHA LISA
 // ══════════════════════════════════════════════
-let lisaIdF=1, lisaIdI=1;
+// BUG FIX: IDs começam pelo maior existente para evitar colisão
+let lisaIdF = Math.max(1, ...DB.lisaFinanceira.map(r=>parseInt(String(r.id).replace(/\D/g,''))||0));
+let lisaIdI = Math.max(1, ...DB.lisaIngredientes.map(r=>parseInt(String(r.id).replace(/\D/g,''))||0));
 function renderLisa(){ renderLisaFinanceira(); renderLisaIngredientes(); }
 function lisaTab(aba,btn){
   document.querySelectorAll('#lisa-tabs .fat-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
@@ -1995,6 +2599,22 @@ function renderEntregasMes(){
 // ══════════════════════════════════════════════
 function inicializarApp(){
   Chart.defaults.font.family = "'DM Sans', sans-serif";
+
+  // Sempre salvar os dados na versão 2 ao iniciar
+  // Garante que os 27 pedidos ficam persistidos no localStorage
+  try {
+    const salvo = localStorage.getItem('gelamour_db');
+    const d = salvo ? JSON.parse(salvo) : null;
+    const versaoSalva = d ? (d._versao || 0) : 0;
+    if(versaoSalva < 2){
+      // Primeira abertura ou versão antiga — salvar com os dados padrão
+      salvarDados();
+    }
+  } catch(e){ try{ salvarDados(); }catch(e2){} }
+
+  // Recalcular IDs das planilhas
+  lisaIdF = Math.max(1, ...DB.lisaFinanceira.map(r=>parseInt(String(r.id).replace(/\D/g,''))||0), 1);
+  lisaIdI = Math.max(1, ...DB.lisaIngredientes.map(r=>parseInt(String(r.id).replace(/\D/g,''))||0), 1);
   renderDashboard();
   renderCardapio();
 }
@@ -2073,7 +2693,102 @@ function promptar(msg, valorAtual, onConfirmar){
   inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ const v=inp.value; d.remove(); onConfirmar(v); } });
   d.addEventListener('click',e=>{ if(e.target===d) d.remove(); });
 }
+
+// ══════════════════════════════════════════════
+// IMPRESSÃO E PDF
+// ══════════════════════════════════════════════
+function togglePrintMenu(){
+  document.getElementById('print-menu').classList.toggle('open');
+}
+document.addEventListener('click', e=>{
+  const fab  = document.getElementById('print-fab-btn');
+  const menu = document.getElementById('print-menu');
+  if(menu && fab && !fab.contains(e.target) && !menu.contains(e.target)){
+    menu.classList.remove('open');
+  }
+});
+function _prepararImpressao(titulo){
+  const agora = new Date().toLocaleDateString('pt-BR',{
+    weekday:'long',day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'
+  });
+  const el = (id)=>document.getElementById(id);
+  if(el('print-titulo-pagina')) el('print-titulo-pagina').textContent = titulo;
+  if(el('print-data-geracao'))  el('print-data-geracao').textContent  = 'Gerado em '+agora;
+  if(el('print-footer-data'))   el('print-footer-data').textContent   = agora;
+  el('print-menu').classList.remove('open');
+}
+function imprimirPagina(){
+  const titulo = document.getElementById('topbar-title')?.textContent||'Gelamour';
+  _prepararImpressao(titulo);
+  setTimeout(()=>window.print(),150);
+}
+function salvarPDF(){
+  const titulo = document.getElementById('topbar-title')?.textContent||'Gelamour';
+  _prepararImpressao(titulo);
+  toast('💡 Na janela que abrir, escolha "Salvar como PDF" como destino');
+  setTimeout(()=>window.print(),500);
+}
+function imprimirPedidos(){
+  navigate('pedidos');
+  _prepararImpressao('Relatório de Pedidos — Gelamour');
+  setTimeout(()=>window.print(),500);
+}
+function imprimirRelatorio(){
+  navigate('relatorios');
+  const btnMes = document.getElementById('rel-btn-mes');
+  if(btnMes) setRelPeriodo('mes', btnMes);
+  gerarRelatorio();
+  _prepararImpressao('Relatório Mensal — Gelamour');
+  setTimeout(()=>window.print(),700);
+}
+function imprimirCardapio(){
+  navigate('cardapio');
+  _prepararImpressao('Cardápio — Gelamour');
+  setTimeout(()=>window.print(),400);
+}
 </script>
 <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+<!-- Cabeçalho de impressão (oculto na tela, visível no print) -->
+<div class="print-header" id="print-header">
+  <div style="display:flex;align-items:center;justify-content:space-between">
+    <div>
+      <div style="font-family:'Instrument Serif',serif;font-size:22px;color:#2E1A10">🍰 Gelamour</div>
+      <div style="font-size:11px;color:#666;margin-top:2px">amor em cada sabor</div>
+    </div>
+    <div style="text-align:right">
+      <div style="font-size:13px;font-weight:600;color:#2E1A10" id="print-titulo-pagina"></div>
+      <div style="font-size:11px;color:#666;margin-top:2px" id="print-data-geracao"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Rodapé de impressão -->
+<div class="print-footer">
+  Gelamour — Sistema de Gestão · Gerado em <span id="print-footer-data"></span>
+</div>
+
+<!-- Botão FAB flutuante de impressão/PDF -->
+<button class="print-fab" onclick="togglePrintMenu()" id="print-fab-btn" title="Imprimir / Salvar PDF" aria-label="Menu de impressão">
+  🖨️
+</button>
+<div class="print-menu" id="print-menu">
+  <div class="print-menu-item" onclick="imprimirPagina()">
+    <span>🖨️</span> Imprimir página
+  </div>
+  <div class="print-menu-item" onclick="salvarPDF()">
+    <span>📄</span> Salvar como PDF
+  </div>
+  <div style="border-top:1px solid var(--borda);margin:6px 0"></div>
+  <div class="print-menu-item" onclick="imprimirPedidos()">
+    <span>🎂</span> Imprimir pedidos
+  </div>
+  <div class="print-menu-item" onclick="imprimirRelatorio()">
+    <span>📊</span> Imprimir relatório
+  </div>
+  <div class="print-menu-item" onclick="imprimirCardapio()">
+    <span>🍽️</span> Imprimir cardápio
+  </div>
+</div>
 </body>
 </html>
